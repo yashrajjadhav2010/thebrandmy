@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, Command, Compass } from 'lucide-react';
 import {
   BRAND,
   ECOSYSTEM_PROJECTS,
@@ -8,10 +8,12 @@ import {
 import { HeroVisual } from './HeroVisual';
 
 interface HeroProps {
-  onNavigate: (tab: AppTabId) => void;
+  onNavigate: (tab: AppTabId, options?: { scrollToId?: string }) => void;
+  onOpenCommand?: () => void;
+  onOpenTour?: () => void;
 }
 
-export function Hero({ onNavigate }: HeroProps) {
+export function Hero({ onNavigate, onOpenCommand, onOpenTour }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const easeOutExpo = [0.16, 1, 0.3, 1] as const;
@@ -28,7 +30,7 @@ export function Hero({ onNavigate }: HeroProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 58% at 74% 46%, rgba(79, 125, 243, 0.13) 0%, rgba(99, 102, 241, 0.05) 38%, rgba(5, 6, 8, 0) 72%), radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.05) 0%, rgba(5, 6, 8, 0) 55%)',
+            'radial-gradient(ellipse 65% 58% at 74% 46%, color-mix(in srgb, var(--theme-accent) 18%, transparent) 0%, rgba(99, 102, 241, 0.05) 38%, rgba(5, 6, 8, 0) 72%), radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.06) 0%, rgba(5, 6, 8, 0) 55%)',
         }}
       />
 
@@ -59,9 +61,13 @@ export function Hero({ onNavigate }: HeroProps) {
           >
             <span
               aria-hidden="true"
-              className="h-px w-8 bg-gradient-to-r from-[#4F7DF3] to-white/30"
+              className="h-px w-8"
+              style={{
+                background:
+                  'linear-gradient(90deg, var(--theme-accent), rgba(255,255,255,0.3))',
+              }}
             />
-            <p className="text-[11px] sm:text-xs font-medium tracking-[0.24em] uppercase text-[#B5BDD0]">
+            <p className="text-[11px] sm:text-xs font-medium tracking-[0.2em] text-[#B5BDD0]">
               {BRAND.heroEyebrow}
             </p>
           </motion.div>
@@ -116,36 +122,69 @@ export function Hero({ onNavigate }: HeroProps) {
 
             <button
               type="button"
-              onClick={() => onNavigate(BRAND.secondaryCta.tab)}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0A0D14]/75 px-7 py-3.5 text-sm font-medium text-[#F5F7FA] whitespace-nowrap transition-all duration-200 hover:border-white/35 hover:bg-[#10141D]"
+              onClick={() =>
+                onNavigate(BRAND.secondaryCta.tab, {
+                  scrollToId: 'headquarters',
+                })
+              }
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0A0D14]/75 px-7 py-3.5 text-sm font-medium text-[#F5F7FA] whitespace-nowrap transition-all duration-200 hover:border-white/35 hover:bg-[#10141D] active:scale-[0.98]"
             >
-              <span>{BRAND.secondaryCta.label}</span>
+              <span>Tour 3D Global HQ</span>
             </button>
+
+            {onOpenTour && (
+              <button
+                type="button"
+                onClick={onOpenTour}
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 px-2 py-2 text-xs font-medium text-[#CBD5E1] whitespace-nowrap transition-colors duration-200 hover:text-[#F5F7FA]"
+              >
+                <Compass className="h-3.5 w-3.5 text-[#4F7DF3]" />
+                <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-[#4F7DF3]">
+                  New here? 15s guide
+                </span>
+              </button>
+            )}
           </motion.div>
         </div>
       </div>
 
-      {/* Architectural Bottom Telemetry-Free Horizon Footer */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1360px] items-center justify-between gap-6 border-t border-white/[0.06] px-5 py-6 sm:px-8 lg:px-12">
+      {/* Architectural Bottom Horizon Bar with Quick Jump & Interactive Scroll */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] px-5 py-5 sm:px-8 lg:px-12">
         <a
-          href="#purpose"
+          href="#explore-hub"
           className="group inline-flex items-center gap-3 text-xs font-medium text-[#969EAE] transition-colors duration-200 hover:text-[#F5F7FA]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 transition-colors duration-200 group-hover:border-white/35">
             <ArrowDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
           </span>
-          <span>Scroll to explore</span>
+          <span>Pick your lane below</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-3 text-xs text-[#969EAE]">
-          <span className="font-mono tabular-nums text-[#F5F7FA]/80">
-            0{ECOSYSTEM_PROJECTS.length}
-          </span>
-          <span>Independent Projects</span>
-          <span aria-hidden="true" className="text-white/20">
-            /
-          </span>
-          <span>{BRAND.name} Digital Ecosystem</span>
+        <div className="flex items-center gap-5 text-xs text-[#969EAE]">
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#CBD5E1] whitespace-nowrap transition-colors hover:text-[#F5F7FA]"
+            >
+              <Command className="h-3.5 w-3.5 text-[#4F7DF3]" />
+              <span>Quick Jump</span>
+              <kbd className="hidden sm:inline rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-[#969EAE]">
+                ⌘K
+              </kbd>
+            </button>
+          )}
+
+          <div className="hidden md:flex items-center gap-3">
+            <span className="font-mono tabular-nums text-[#F5F7FA]/80">
+              0{ECOSYSTEM_PROJECTS.length}
+            </span>
+            <span>Live Platforms</span>
+            <span aria-hidden="true" className="text-white/20">
+              /
+            </span>
+            <span>{BRAND.name} Digital Ecosystem</span>
+          </div>
         </div>
       </div>
     </section>

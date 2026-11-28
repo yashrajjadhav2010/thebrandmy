@@ -15,6 +15,7 @@ import {
 } from './config/siteConfig';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
+import { GenZBentoHub } from './components/GenZBentoHub';
 import { Introduction } from './components/Introduction';
 import { InteractivePlayground } from './components/InteractivePlayground';
 import { Ecosystem } from './components/Ecosystem';
@@ -31,6 +32,8 @@ import { LegalCenter } from './components/LegalCenter';
 import { Footer } from './components/Footer';
 import { BottomAppNav } from './components/BottomAppNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { CommandPalette } from './components/CommandPalette';
+import { NewUserTourModal } from './components/NewUserTourModal';
 import { useTheme } from './hooks/useTheme';
 
 type PrimaryTabId = Exclude<AppTabId, 'legal'>;
@@ -124,9 +127,24 @@ export default function App() {
     null
   );
   const [contactDraft, setContactDraft] = useState<ContactDraft | null>(null);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const clearContactDraft = useCallback(() => setContactDraft(null), []);
   const { theme, setTheme } = useTheme();
   const prefersReducedMotion = useReducedMotion();
+
+  // Global Cmd+K / Ctrl+K shortcut for instant Quick Jump Command Palette
+  useEffect(() => {
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setTourOpen(false);
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => window.removeEventListener('keydown', onGlobalKeyDown);
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -250,8 +268,12 @@ export default function App() {
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
-          style={{ scaleX: smoothProgress }}
-          className="pointer-events-none fixed top-0 inset-x-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#4F7DF3] via-[#DCE7FF] to-[#8B5CF6]"
+          style={{
+            scaleX: smoothProgress,
+            background:
+              'linear-gradient(90deg, var(--theme-accent), #DCE7FF, #8B5CF6)',
+          }}
+          className="pointer-events-none fixed top-0 inset-x-0 z-[60] h-[2px] origin-left"
         />
       )}
 
@@ -283,7 +305,18 @@ export default function App() {
           >
             {activeTab === 'home' && (
               <>
-                <Hero onNavigate={navigateTo} />
+                <Hero
+                  onNavigate={navigateTo}
+                  onOpenCommand={() => setCommandOpen(true)}
+                  onOpenTour={() => setTourOpen(true)}
+                />
+                <GenZBentoHub
+                  onNavigate={navigateTo}
+                  onOpenCommand={() => setCommandOpen(true)}
+                  onOpenTour={() => setTourOpen(true)}
+                  theme={theme}
+                  onThemeChange={setTheme}
+                />
                 <Introduction onNavigate={navigateTo} />
                 <InteractivePlayground />
               </>
@@ -347,6 +380,24 @@ export default function App() {
       />
 
       <BottomAppNav activeTab={activeTab} onNavigate={navigateTo} />
+
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onNavigate={navigateTo}
+        onOpenLegal={openLegal}
+        onOpenTour={() => setTourOpen(true)}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
+
+      <NewUserTourModal
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+        onNavigate={navigateTo}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
     </div>
   );
 }

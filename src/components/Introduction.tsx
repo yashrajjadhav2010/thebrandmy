@@ -8,6 +8,7 @@ import {
 } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import type { AppTabId } from '../config/siteConfig';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 const LEAD_PHRASES = [
   "We don't believe",
@@ -195,27 +196,31 @@ export function Introduction({ onNavigate }: IntroductionProps) {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   {APP_DESTINATIONS.map((dest) => (
-                    <button
+                    <SpotlightCard
                       key={dest.id}
-                      type="button"
-                      onClick={() => onNavigate(dest.id)}
-                      className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#080B12] p-5 text-left transition-all duration-200 hover:border-white/25 hover:bg-[#0E1320]"
+                      className="rounded-xl hover:border-white/25"
                     >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px] tabular-nums text-[#4F7DF3]">
-                            {dest.index}
-                          </span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#969EAE] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#F5F7FA]" />
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(dest.id)}
+                        className="group flex h-full w-full flex-col justify-between p-5 text-left"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[11px] tabular-nums text-[#4F7DF3]">
+                              {dest.index}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5 text-[#969EAE] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#F5F7FA]" />
+                          </div>
+                          <h3 className="mt-3 font-display text-lg font-medium text-[#F5F7FA]">
+                            {dest.label}
+                          </h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#969EAE]">
+                            {dest.description}
+                          </p>
                         </div>
-                        <h3 className="mt-3 font-display text-lg font-medium text-[#F5F7FA]">
-                          {dest.label}
-                        </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#969EAE]">
-                          {dest.description}
-                        </p>
-                      </div>
-                    </button>
+                      </button>
+                    </SpotlightCard>
                   ))}
                 </div>
               </div>

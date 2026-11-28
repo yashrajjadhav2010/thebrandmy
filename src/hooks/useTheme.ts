@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type ThemeId = 'obsidian' | 'sky' | 'ivory' | 'blossom';
+export type ThemeId = 'obsidian' | 'volt' | 'cyber' | 'sky' | 'ivory' | 'blossom';
 
 export interface ThemeOption {
   id: ThemeId;
@@ -21,6 +21,24 @@ export const THEME_OPTIONS: ThemeOption[] = [
     accentSwatch: '#4F7DF3',
     metaColor: '#050608',
     description: 'Deep cosmic dark',
+  },
+  {
+    id: 'volt',
+    name: 'Volt Noir',
+    mode: 'dark',
+    bgSwatch: '#070907',
+    accentSwatch: '#B8FF2C',
+    metaColor: '#060806',
+    description: 'Carbon dark · electric lime',
+  },
+  {
+    id: 'cyber',
+    name: 'Hyper Violet',
+    mode: 'dark',
+    bgSwatch: '#090714',
+    accentSwatch: '#A78BFA',
+    metaColor: '#080612',
+    description: 'Midnight ink · ultraviolet',
   },
   {
     id: 'sky',

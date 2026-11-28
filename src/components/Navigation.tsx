@@ -61,7 +61,9 @@ export function Navigation({
     onNavigate(tab, scrollToId ? { scrollToId } : undefined);
   };
 
-  const isSolidHeader = scrolled || activeTab !== 'home' || theme !== 'obsidian';
+  const isLightTheme =
+    theme === 'sky' || theme === 'ivory' || theme === 'blossom';
+  const isSolidHeader = scrolled || activeTab !== 'home' || isLightTheme;
 
   return (
     <>

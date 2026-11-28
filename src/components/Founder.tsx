@@ -7,6 +7,7 @@ import {
   FOUNDER_PROFILE,
   type AppTabId,
 } from '../config/siteConfig';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 interface FounderProps {
   onNavigate: (tab: AppTabId) => void;
@@ -186,9 +187,9 @@ export function Founder({ onNavigate }: FounderProps) {
           </p>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {FOUNDER_PROFILE.focusAreas.map((area) => (
-              <div
+              <SpotlightCard
                 key={area.index}
-                className="rounded-2xl border border-white/[0.08] bg-[#080B12] p-6 sm:p-7"
+                className="p-6 sm:p-7 hover:border-white/25"
               >
                 <span className="font-mono text-xs tabular-nums text-[#4F7DF3]">
                   {area.index}
@@ -199,7 +200,7 @@ export function Founder({ onNavigate }: FounderProps) {
                 <p className="mt-2.5 text-sm leading-[1.7] text-[#969EAE]">
                   {area.detail}
                 </p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

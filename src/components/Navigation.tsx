@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import {
   BRAND,
   ECOSYSTEM_PROJECTS,
@@ -14,13 +14,24 @@ import type { ThemeId } from '../hooks/useTheme';
 interface NavigationProps {
   activeTab: AppTabId;
   onNavigate: (tab: AppTabId, options?: { scrollToId?: string }) => void;
+  onOpenCommand?: () => void;
   theme: ThemeId;
   onThemeChange: (theme: ThemeId) => void;
 }
 
+const MOBILE_SCREEN_LABELS: Record<AppTabId, string> = {
+  home: '',
+  ecosystem: 'Live Sites',
+  updates: 'Updates',
+  vision: '3D HQ & Vision',
+  founder: 'Founder',
+  legal: 'Legal',
+};
+
 export function Navigation({
   activeTab,
   onNavigate,
+  onOpenCommand,
   theme,
   onThemeChange,
 }: NavigationProps) {
@@ -65,45 +76,60 @@ export function Navigation({
     theme === 'sky' || theme === 'ivory' || theme === 'blossom';
   const isSolidHeader = scrolled || activeTab !== 'home' || isLightTheme;
 
+  const mobileScreenLabel = MOBILE_SCREEN_LABELS[activeTab];
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
           isSolidHeader
-            ? 'bg-[#050608]/95 border-b border-white/[0.08]'
+            ? 'bg-[#050608]/92 backdrop-blur-md border-b border-white/[0.08]'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
-        <div className="mx-auto flex h-14 md:h-20 max-w-[1360px] items-center justify-between gap-4 md:gap-8 px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-14 md:h-20 max-w-[1360px] items-center justify-between gap-3 md:gap-8 px-4 sm:px-8 lg:px-12">
           {/* Zone 1: Single-line Brand Wordmark (Returns to Home screen) */}
-          <button
-            type="button"
-            onClick={() => handleSelectTab('home')}
-            className="group inline-flex items-center gap-2.5 font-display text-base md:text-lg font-semibold tracking-[0.18em] text-[#F5F7FA] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F7DF3]"
-            aria-label={`${BRAND.name} — Open Home screen`}
-          >
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="text-[#F5F7FA] transition-transform duration-200 group-hover:rotate-45"
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => handleSelectTab('home')}
+              className="group inline-flex min-h-[44px] items-center gap-2 font-display text-base md:text-lg font-semibold tracking-[0.18em] text-[#F5F7FA] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F7DF3]"
+              aria-label={`${BRAND.name} — Open Home screen`}
             >
-              <rect
-                x="4"
-                y="4"
-                width="16"
-                height="16"
-                rx="2"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                transform="rotate(45 12 12)"
-              />
-              <circle cx="12" cy="12" r="2.2" fill="#4F7DF3" />
-            </svg>
-            <span>{BRAND.name}</span>
-          </button>
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="text-[#F5F7FA] transition-transform duration-200 group-hover:rotate-45"
+              >
+                <rect
+                  x="4"
+                  y="4"
+                  width="16"
+                  height="16"
+                  rx="2"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  transform="rotate(45 12 12)"
+                />
+                <circle cx="12" cy="12" r="2.2" fill="#4F7DF3" />
+              </svg>
+              <span>{BRAND.name}</span>
+            </button>
+
+            {mobileScreenLabel && (
+              <span className="md:hidden inline-flex items-center gap-2 text-xs text-[#969EAE] truncate">
+                <span aria-hidden="true" className="text-white/25">
+                  /
+                </span>
+                <span className="truncate font-medium text-[#DCE2EE]">
+                  {mobileScreenLabel}
+                </span>
+              </span>
+            )}
+          </div>
 
           {/* Zone 2: 5 concise single-line screen triggers */}
           <nav
@@ -136,14 +162,28 @@ export function Navigation({
             })}
           </nav>
 
-          {/* Zone 3: Theme Switcher + PWA Install + Connect + Mobile drawer trigger */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Zone 3: Quick Search (phone) + Theme Switcher + PWA Install (sm+) + Connect + Mobile drawer trigger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {onOpenCommand && (
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                aria-label="Quick search and jump"
+                className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#0A0D14]/90 text-[#F5F7FA] transition-transform duration-150 active:scale-95 hover:border-[#4F7DF3]/60"
+              >
+                <Search className="h-4 w-4 text-[#4F7DF3]" />
+              </button>
+            )}
+
             <ThemeSwitcher
               theme={theme}
               onChange={onThemeChange}
               variant="compact"
             />
-            <PWAInstallButton variant="compact" />
+
+            <div className="hidden sm:block">
+              <PWAInstallButton variant="compact" />
+            </div>
 
             <button
               type="button"
@@ -159,7 +199,7 @@ export function Navigation({
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0A0D14]/90 text-[#F5F7FA] transition-colors duration-200 hover:border-white/25"
+              className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#0A0D14]/90 text-[#F5F7FA] transition-transform duration-150 active:scale-95 hover:border-white/25"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

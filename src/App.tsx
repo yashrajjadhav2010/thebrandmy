@@ -289,6 +289,7 @@ export default function App() {
       <Navigation
         activeTab={activeTab}
         onNavigate={navigateTo}
+        onOpenCommand={() => setCommandOpen(true)}
         theme={theme}
         onThemeChange={setTheme}
       />

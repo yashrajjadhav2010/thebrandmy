@@ -179,7 +179,7 @@ export function Contact({ draft, onClearDraft }: ContactProps = {}) {
   };
 
   const inputBaseClass =
-    'mt-2 block w-full rounded-xl bg-[#050608] border px-4 py-3.5 text-sm text-[#F5F7FA] placeholder:text-[#969EAE]/50 transition-colors duration-200 focus:outline-none focus:border-[#4F7DF3]';
+    'mt-2 block w-full min-h-[48px] rounded-xl bg-[#050608] border px-4 py-3.5 text-base sm:text-sm text-[#F5F7FA] placeholder:text-[#969EAE]/50 transition-colors duration-200 focus:outline-none focus:border-[#4F7DF3]';
 
   return (
     <section
@@ -379,7 +379,7 @@ export function Contact({ draft, onClearDraft }: ContactProps = {}) {
                             type="button"
                             onClick={() => handlePresetClick(preset)}
                             aria-pressed={active}
-                            className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+                            className={`min-h-[40px] rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
                               active
                                 ? 'bg-[#F5F7FA] text-[#050608]'
                                 : 'bg-[#050608] border border-white/10 text-[#969EAE] hover:border-white/25 hover:text-[#F5F7FA]'

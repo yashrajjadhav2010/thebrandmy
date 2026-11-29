@@ -177,6 +177,13 @@ export function GenZBentoHub({
 
   const handleTapReaction = (id: VibeReactionId) => {
     setReactions((prev) => ({ ...prev, [id]: prev[id] + 1 }));
+    try {
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        navigator.vibrate(6);
+      }
+    } catch {
+      // Ignore unsupported vibration
+    }
     if (prefersReducedMotion) return;
     const burstId = Date.now() + Math.random();
     const dx = Math.round((Math.random() - 0.5) * 32);
@@ -219,10 +226,10 @@ export function GenZBentoHub({
     <section
       id="explore-hub"
       aria-labelledby="bento-hub-heading"
-      className="relative bg-[#050608] py-16 sm:py-24 hairline-t"
+      className="relative bg-[#050608] py-12 sm:py-24 hairline-t"
     >
       {/* Kinetic Clickable Ecosystem Marquee Strip */}
-      <div className="mb-14 sm:mb-16 overflow-hidden border-y border-white/[0.08] bg-[#080B12] py-3.5">
+      <div className="mb-10 sm:mb-16 overflow-hidden border-y border-white/[0.08] bg-[#080B12] py-3.5">
         <div
           className="animate-marquee-scroll flex items-center gap-8"
           aria-label="Quick access across ecosystem platforms"
@@ -297,10 +304,10 @@ export function GenZBentoHub({
         </div>
 
         {/* Asymmetric Gen Z Spotlight Bento Grid */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Card 1 (Wide 7-col): Interactive "Start Here" Path Picker for New Users */}
-          <SpotlightCard className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-            <div className="flex h-full flex-col justify-between gap-7">
+          <SpotlightCard className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between">
+            <div className="flex h-full flex-col justify-between gap-6 sm:gap-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#969EAE]">
                   <span>01 · Start Here</span>
@@ -311,7 +318,7 @@ export function GenZBentoHub({
                 <div
                   role="tablist"
                   aria-label="Choose your starting path"
-                  className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2"
+                  className="mt-4 sm:mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2"
                 >
                   {STARTER_PATHS.map((path) => {
                     const Icon = path.icon;
@@ -323,7 +330,7 @@ export function GenZBentoHub({
                         role="tab"
                         aria-selected={active}
                         onClick={() => setSelectedPath(path.id)}
-                        className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 ${
+                        className={`inline-flex min-h-[48px] sm:min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 active:scale-[0.97] ${
                           active
                             ? 'border-[#4F7DF3] bg-[#F5F7FA] text-[#050608] font-semibold'
                             : 'border-white/10 bg-[#050608] text-[#969EAE] hover:border-white/25 hover:text-[#F5F7FA]'
@@ -400,8 +407,8 @@ export function GenZBentoHub({
           </SpotlightCard>
 
           {/* Card 2 (5-col): Instant Live Vibe & Atmosphere Studio */}
-          <SpotlightCard className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-            <div className="flex h-full flex-col justify-between gap-6">
+          <SpotlightCard className="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between">
+            <div className="flex h-full flex-col justify-between gap-5 sm:gap-6">
               <div>
                 <div className="flex items-center justify-between text-xs text-[#969EAE]">
                   <span className="inline-flex items-center gap-1.5">
@@ -413,10 +420,10 @@ export function GenZBentoHub({
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-[#F5F7FA]">
+                <h3 className="mt-4 font-display text-xl sm:text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-[#F5F7FA]">
                   Remix the whole aesthetic in one tap.
                 </h3>
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#969EAE]">
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#969EAE]">
                   Try Volt Noir or Hyper Violet for bold dark energy, or switch
                   to crisp daylight paper anytime.
                 </p>
@@ -424,7 +431,7 @@ export function GenZBentoHub({
                 <div
                   role="radiogroup"
                   aria-label="Instant theme switcher"
-                  className="mt-5 grid grid-cols-2 gap-2.5"
+                  className="mt-5 flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0"
                 >
                   {THEME_OPTIONS.map((option) => {
                     const active = option.id === theme;
@@ -435,7 +442,7 @@ export function GenZBentoHub({
                         role="radio"
                         aria-checked={active}
                         onClick={() => onThemeChange(option.id)}
-                        className={`flex min-h-[52px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-all duration-200 active:scale-[0.98] ${
+                        className={`flex min-h-[54px] shrink-0 w-[156px] sm:w-auto snap-start items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-all duration-200 active:scale-[0.97] ${
                           active
                             ? 'border-[#4F7DF3] bg-[#101521] text-[#F5F7FA]'
                             : 'border-white/[0.08] bg-[#050608] text-[#969EAE] hover:border-white/25 hover:text-[#F5F7FA]'

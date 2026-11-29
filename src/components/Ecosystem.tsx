@@ -234,7 +234,7 @@ function ProjectSlidePlate({
                   type="button"
                   onClick={() => onChangeStageMode('live')}
                   aria-pressed={stageMode === 'live'}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-medium transition-colors ${
+                  className={`inline-flex h-9 sm:h-8 items-center gap-1.5 rounded-md px-3 sm:px-2.5 text-[11px] font-medium transition-colors ${
                     stageMode === 'live'
                       ? 'bg-[#F5F7FA] text-[#050608]'
                       : 'text-[#969EAE] hover:text-[#F5F7FA]'
@@ -247,7 +247,7 @@ function ProjectSlidePlate({
                   type="button"
                   onClick={() => onChangeStageMode('artwork')}
                   aria-pressed={stageMode === 'artwork'}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-medium transition-colors ${
+                  className={`inline-flex h-9 sm:h-8 items-center gap-1.5 rounded-md px-3 sm:px-2.5 text-[11px] font-medium transition-colors ${
                     stageMode === 'artwork'
                       ? 'bg-[#F5F7FA] text-[#050608]'
                       : 'text-[#969EAE] hover:text-[#F5F7FA]'
@@ -740,7 +740,7 @@ export function Ecosystem({ onInspectProject }: EcosystemProps) {
           <div
             role="tablist"
             aria-label="Choose a live site slide"
-            className="mt-5 flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0"
+            className="mt-5 flex gap-3 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0"
           >
             {filteredProjects.map((project, idx) => {
               const isSelected = idx === safeIndex;

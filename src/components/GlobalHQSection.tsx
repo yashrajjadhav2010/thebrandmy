@@ -365,8 +365,11 @@ export function GlobalHQSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="md:hidden absolute inset-x-3 bottom-3 z-40 rounded-2xl border border-white/[0.15] bg-[#080b12]/96 p-4 shadow-2xl"
+                className="md:hidden absolute inset-x-3 bottom-3 z-40 rounded-3xl border border-white/[0.15] bg-[#080b12]/96 px-4 pt-2.5 pb-4 shadow-2xl"
               >
+                <div className="mb-2.5 flex justify-center" aria-hidden="true">
+                  <span className="h-1 w-9 rounded-full bg-white/25" />
+                </div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] tracking-[0.14em] text-[#cbb692] tabular-nums">
@@ -439,8 +442,12 @@ export function GlobalHQSection() {
             )}
           </AnimatePresence>
 
-          {/* Unified Collapsible Bottom Control Dock (Zero Viewport Occlusion) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex flex-col items-center px-3">
+          {/* Unified Collapsible Bottom Control Dock (Hidden on mobile while zone sheet is open to prevent overlap) */}
+          <div
+            className={`pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-4 z-30 flex-col items-center px-2.5 sm:px-3 ${
+              selectedZone ? 'hidden md:flex' : 'flex'
+            }`}
+          >
             {/* Dock Collapse / Expand Tab */}
             <button
               type="button"
@@ -449,7 +456,7 @@ export function GlobalHQSection() {
               aria-label={
                 dockExpanded ? 'Hide 3D viewer controls' : 'Show 3D viewer controls'
               }
-              className="pointer-events-auto mb-1.5 inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-white/[0.14] bg-[#080b12]/90 px-3 py-1 text-[11px] font-medium text-[#cbd5e1] transition-colors hover:border-white/30 hover:text-[#F5F7FA]"
+              className="pointer-events-auto mb-1.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/[0.14] bg-[#080b12]/92 px-3.5 py-1 text-[11px] font-medium text-[#cbd5e1] transition-colors hover:border-white/30 hover:text-[#F5F7FA]"
             >
               {dockExpanded ? (
                 <>
@@ -471,9 +478,9 @@ export function GlobalHQSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="pointer-events-auto flex w-full max-w-[920px] flex-col gap-2 rounded-2xl border border-white/[0.14] bg-[#080b12]/92 p-2 shadow-2xl"
+                  className="pointer-events-auto flex w-full max-w-[920px] flex-col gap-2 rounded-2xl border border-white/[0.14] bg-[#080b12]/94 p-2 shadow-2xl"
                 >
-                  {/* Interior High-Tech Showcase Strip (Visible cleanly inside dock during Interior Cutaway) */}
+                  {/* Interior High-Tech Showcase Strip (Single swipeable rail on mobile) */}
                   <AnimatePresence initial={false}>
                     {viewMode === 'interior' && (
                       <motion.div
@@ -481,9 +488,9 @@ export function GlobalHQSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={prefersReducedMotion ? undefined : { opacity: 0, y: 6 }}
                         transition={{ duration: 0.16 }}
-                        className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] pb-2"
+                        className="flex items-center justify-between gap-1.5 border-b border-white/[0.08] pb-2"
                       >
-                        <div className="flex items-center gap-1.5 overflow-x-auto">
+                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                           <span className="hidden sm:inline-flex items-center gap-1 px-1.5 text-[10px] font-mono tracking-[0.14em] text-[#7dd3fc] uppercase shrink-0">
                             <Cpu className="h-3 w-3" />
                             <span>Interiors</span>
@@ -542,7 +549,7 @@ export function GlobalHQSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={prefersReducedMotion ? undefined : { opacity: 0, y: 6 }}
                         transition={{ duration: 0.16 }}
-                        className="flex items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] pb-2"
+                        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-white/[0.08] pb-2"
                       >
                         {HQ_ZONES.map((zone) => {
                           const isActive = selectedZone?.id === zone.id;
@@ -551,7 +558,7 @@ export function GlobalHQSection() {
                               key={zone.id}
                               type="button"
                               onClick={() => handleSelectZone(zone)}
-                              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                                 isActive
                                   ? 'bg-[#e2c799] text-[#050608] font-semibold'
                                   : 'bg-white/[0.04] text-[#cbd5e1] hover:bg-white/[0.1] hover:text-[#F5F7FA]'
@@ -568,9 +575,9 @@ export function GlobalHQSection() {
                     )}
                   </AnimatePresence>
 
-                  {/* Primary Compact Controls Row */}
-                  <div className="flex flex-wrap items-center justify-center sm:justify-between gap-1.5">
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  {/* Primary Compact Controls Row (Single swipeable strip on phones, full wrap on desktop) */}
+                  <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-between gap-1.5 overflow-x-auto no-scrollbar sm:overflow-visible">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       {/* Day / Night 3D Lighting Switcher (3D Scene Only) */}
                       <div
                         role="group"
@@ -641,7 +648,7 @@ export function GlobalHQSection() {
                     </div>
 
                     {/* Camera & Zone Action Controls */}
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         aria-pressed={autoExplore}

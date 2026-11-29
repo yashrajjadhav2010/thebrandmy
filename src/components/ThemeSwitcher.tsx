@@ -106,7 +106,7 @@ export function ThemeSwitcher({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Change color theme (current: ${current.name})`}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-[#0A0D14]/90 px-3 sm:px-3.5 text-xs font-medium text-[#F5F7FA] whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-[#4F7DF3]/60 hover:bg-[#10141D]"
+        className="inline-flex h-11 sm:h-10 min-w-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0A0D14]/90 px-3 sm:px-3.5 text-xs font-medium text-[#F5F7FA] whitespace-nowrap shrink-0 transition-transform duration-150 active:scale-95 hover:border-[#4F7DF3]/60 hover:bg-[#10141D]"
       >
         <span
           aria-hidden="true"
@@ -143,7 +143,7 @@ export function ThemeSwitcher({
                 : { opacity: 0, y: 6, scale: 0.98 }
             }
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 mt-2.5 w-60 rounded-2xl border border-white/12 bg-[#0A0D14] p-2 shadow-[0_18px_48px_rgba(0,0,0,0.45)] z-50"
+            className="absolute right-0 mt-2.5 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/12 bg-[#0A0D14] p-2 shadow-[0_18px_48px_rgba(0,0,0,0.45)] z-50"
           >
             <div className="px-2.5 py-1.5 text-[11px] font-medium tracking-[0.08em] uppercase text-[#969EAE]">
               Choose Atmosphere

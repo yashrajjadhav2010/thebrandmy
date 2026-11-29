@@ -256,25 +256,30 @@ export function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={handleClose}
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-black/75 px-4 pt-[10vh] sm:pt-[12vh] pb-6"
+          className="fixed inset-0 z-[80] flex items-end sm:items-start justify-center bg-black/75 backdrop-blur-[2px] sm:px-4 sm:pt-[12vh] sm:pb-6"
         >
           <motion.div
             initial={
               prefersReducedMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: 14, scale: 0.98 }
+                : { opacity: 0, y: 28, scale: 0.99 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: 8, scale: 0.985 }
+                : { opacity: 0, y: 24, scale: 0.99 }
             }
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0A0D14] shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
+            className="w-full max-w-xl overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-white/15 bg-[#0A0D14] shadow-[0_28px_80px_rgba(0,0,0,0.65)] pb-[env(safe-area-inset-bottom)]"
           >
-            {/* Search Input Header */}
+            {/* Mobile Sheet Drag Handle */}
+            <div className="flex justify-center pt-2.5 pb-1 sm:hidden" aria-hidden="true">
+              <span className="h-1.5 w-10 rounded-full bg-white/20" />
+            </div>
+
+            {/* Search Input Header (16px font on mobile prevents iOS Safari zoom) */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 sm:px-5 py-3.5">
               <Search className="h-4 w-4 shrink-0 text-[#4F7DF3]" />
               <input
@@ -282,15 +287,15 @@ export function CommandPalette({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to a screen, live site, 3D HQ, or color vibe..."
+                placeholder="Search screens, sites, 3D HQ, or themes..."
                 aria-label="Search screens, live sites, and themes"
-                className="w-full bg-transparent text-sm text-[#F5F7FA] placeholder:text-[#969EAE] focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-sm text-[#F5F7FA] placeholder:text-[#969EAE] focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="text-xs text-[#969EAE] hover:text-[#F5F7FA] whitespace-nowrap"
+                  className="min-h-[36px] px-2 text-xs text-[#969EAE] hover:text-[#F5F7FA] whitespace-nowrap"
                 >
                   Clear
                 </button>
@@ -299,14 +304,14 @@ export function CommandPalette({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close quick jump menu"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/12 text-[#969EAE] transition-colors hover:border-white/30 hover:text-[#F5F7FA]"
+                className="inline-flex h-10 w-10 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl sm:rounded-lg border border-white/12 text-[#969EAE] transition-colors hover:border-white/30 hover:text-[#F5F7FA]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Results List */}
-            <div className="max-h-[60vh] overflow-y-auto p-2.5 sm:p-3">
+            <div className="max-h-[64svh] sm:max-h-[60vh] overflow-y-auto p-2.5 sm:p-3">
               {flatList.length === 0 ? (
                 <div className="py-12 text-center">
                   <p className="font-display text-base font-medium text-[#F5F7FA]">
@@ -323,13 +328,13 @@ export function CommandPalette({
                       <p className="px-3 pb-1.5 text-[11px] font-medium tracking-[0.06em] text-[#969EAE]">
                         {section.group}
                       </p>
-                      <div className="space-y-0.5">
+                      <div className="space-y-1">
                         {section.items.map((item) => {
                           const flatIdx = flatList.indexOf(item);
                           const isSelected = flatIdx === selectedIndex;
                           const Icon = item.icon;
 
-                          const rowClass = `flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 ${
+                          const rowClass = `flex min-h-[52px] sm:min-h-[46px] w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 active:scale-[0.99] ${
                             isSelected
                               ? 'bg-[#101521] text-[#F5F7FA]'
                               : 'text-[#DCE2EE] hover:bg-white/[0.04]'
@@ -341,7 +346,7 @@ export function CommandPalette({
                                 {item.swatch ? (
                                   <span
                                     aria-hidden="true"
-                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15"
+                                    className="flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/15"
                                     style={{ backgroundColor: item.swatch.bg }}
                                   >
                                     <span
@@ -352,7 +357,7 @@ export function CommandPalette({
                                     />
                                   </span>
                                 ) : (
-                                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#050608] text-[#4F7DF3]">
+                                  <span className="flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#050608] text-[#4F7DF3]">
                                     <Icon className="h-4 w-4" />
                                   </span>
                                 )}
@@ -420,8 +425,8 @@ export function CommandPalette({
               )}
             </div>
 
-            {/* Quiet Keyboard Hint Footer */}
-            <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#070A10] px-4 sm:px-5 py-2.5 text-[11px] text-[#969EAE]">
+            {/* Quiet Footer */}
+            <div className="hidden sm:flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#070A10] px-5 py-2.5 text-[11px] text-[#969EAE]">
               <div className="flex items-center gap-3">
                 <span className="font-mono">↑ ↓ Navigate</span>
                 <span aria-hidden="true">·</span>
@@ -429,7 +434,7 @@ export function CommandPalette({
                 <span aria-hidden="true">·</span>
                 <span className="font-mono">Esc Close</span>
               </div>
-              <span className="hidden sm:inline font-mono tabular-nums">
+              <span className="font-mono tabular-nums">
                 {flatList.length} results
               </span>
             </div>
